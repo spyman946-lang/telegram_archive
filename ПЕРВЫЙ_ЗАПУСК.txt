@@ -1,0 +1,15 @@
+Telegram Archive — чистая копия
+==============================
+
+Подробная инструкция: README.md
+
+1. python -m pip install -r requirements.txt
+2. Запуск.bat  или  python archive_gui.py
+3. Вкладка «Подключение» → получить api_id и api_hash
+4. Войти в Telegram (телефон или QR)
+5. Вкладка «Просмотр» → сохранить чат → открыть просмотрщик
+
+Архивы: archives\
+Сессия и ключи: data\
+
+Исходная программа в telegram_archive\ не изменена.

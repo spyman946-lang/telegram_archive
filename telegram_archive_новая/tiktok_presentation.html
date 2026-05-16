@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Archive — презентация для TikTok</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #0a0a0f;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+    }
+    /* Контейнер 9:16 по центру экрана */
+    .phone {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      background: linear-gradient(165deg, #0e1621 0%, #17212b 45%, #0d1117 100%);
+      overflow: hidden;
+      border-radius: 0;
+      box-shadow: 0 0 0 2px #2b5278;
+    }
+    @media (min-width: 500px) {
+      .phone { border-radius: 24px; }
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 28px 72px;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6ab2f2;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 7vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    h1 span { color: #5eb5f7; }
+    p {
+      font-size: clamp(16px, 4.2vw, 20px);
+      line-height: 1.45;
+      color: #a8c6e8;
+      max-width: 320px;
+    }
+    .icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+      line-height: 1;
+    }
+    .list {
+      text-align: left;
+      list-style: none;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .list li {
+      font-size: 17px;
+      color: #dce9f5;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(94, 181, 247, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: #5eb5f7;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      width: 100%;
+      max-width: 300px;
+      margin-top: 16px;
+    }
+    .steps li {
+      counter-increment: step;
+      font-size: 16px;
+      color: #e8f2fa;
+      padding: 14px 0 14px 44px;
+      position: relative;
+      text-align: left;
+      line-height: 1.35;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 28px;
+      height: 28px;
+      background: #2b5278;
+      color: #fff;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+    }
+    .progress-bar {
+      height: 100%;
+      background: #5eb5f7;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+    .timer-wrap {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .timer {
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .timer-slide {
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.45);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .credits {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.4;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .credits a {
+      color: #6ab2f2;
+      text-decoration: none;
+    }
+    .author-block {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border: 1px solid rgba(94, 181, 247, 0.35);
+      border-radius: 12px;
+      background: rgba(43, 82, 120, 0.25);
+    }
+    .author-block .name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #5eb5f7;
+    }
+    .author-block .mail {
+      font-size: 14px;
+      color: #a8c6e8;
+      margin-top: 4px;
+    }
+    .phone.finished .hint {
+      color: #6ab2f2;
+    }
+    .hint {
+      position: absolute;
+      bottom: 16px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .slide.active .icon { animation: pulse 1.2s ease infinite; }
+    .slide.has-shot {
+      padding: 36px 12px 54px;
+      justify-content: flex-start;
+    }
+    .slide.has-shot h1 {
+      font-size: clamp(20px, 5.5vw, 26px);
+      margin-bottom: 6px;
+    }
+    .slide.has-shot p {
+      font-size: 13px;
+      max-width: 100%;
+      margin-bottom: 8px;
+    }
+    .slide.has-shot .icon { display: none; }
+    .shot {
+      width: 100%;
+      max-width: 292px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #3d5a73;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      background: #ececec;
+      text-align: left;
+      font-size: 9px;
+      line-height: 1.25;
+      color: #1a1a1a;
+    }
+    .shot-titlebar {
+      background: linear-gradient(180deg, #fafafa, #e8e8e8);
+      border-bottom: 1px solid #c8c8c8;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #333;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .shot-dots { display: flex; gap: 3px; }
+    .shot-dots i {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #ccc; display: block;
+    }
+    .shot-dots i:nth-child(1) { background: #ff5f57; }
+    .shot-dots i:nth-child(2) { background: #febc2e; }
+    .shot-dots i:nth-child(3) { background: #28c840; }
+    .shot-tabs {
+      display: flex;
+      background: #f0f0f0;
+      border-bottom: 1px solid #ccc;
+    }
+    .shot-tabs span {
+      padding: 4px 7px;
+      color: #555;
+      border-right: 1px solid #ddd;
+    }
+    .shot-tabs span.on {
+      background: #fff;
+      color: #1a4a7a;
+      font-weight: 600;
+    }
+    .shot-body { padding: 6px; background: #f5f5f5; min-height: 72px; }
+    .shot-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 5px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .shot-row.sel { background: #d9e8f7; border-color: #6ab2f2; }
+    .shot-av {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5eb5f7, #2b5278);
+      flex-shrink: 0;
+    }
+    .shot-av.g { background: linear-gradient(135deg, #7bc67b, #3d7a3d); }
+    .shot-av.o { background: linear-gradient(135deg, #e8a85c, #b86b20); }
+    .shot-name { font-weight: 600; font-size: 9px; }
+    .shot-sub { color: #666; font-size: 8px; }
+    .shot-btns { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
+    .shot-btns b {
+      background: #e8e8e8;
+      border: 1px solid #bbb;
+      border-radius: 3px;
+      padding: 3px 6px;
+      font-weight: 600;
+      font-size: 8px;
+    }
+    .shot-btns b.primary { background: #2b5278; color: #fff; border-color: #1e3d5c; }
+    .shot-report {
+      background: #1e1e1e;
+      color: #c8d4e0;
+      font-family: Consolas, monospace;
+      font-size: 7.5px;
+      padding: 5px;
+      border-radius: 4px;
+      line-height: 1.35;
+      max-height: 88px;
+      overflow: hidden;
+    }
+    .shot-report .hl { color: #6ab2f2; }
+    .shot-report .ok { color: #7dcea0; }
+    .shot-bar {
+      height: 5px;
+      background: #ddd;
+      border-radius: 3px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+    .shot-bar i {
+      display: block;
+      height: 100%;
+      width: 62%;
+      background: #2b5278;
+    }
+    .shot-viewer {
+      background: #0e1621;
+      color: #f5f5f5;
+      min-height: 110px;
+      display: flex;
+      font-size: 8px;
+    }
+    .shot-side {
+      width: 38%;
+      background: #17212b;
+      border-right: 1px solid #242f3d;
+      padding: 4px;
+    }
+    .shot-side .shot-row {
+      background: transparent;
+      border: none;
+      padding: 3px 2px;
+      margin: 0;
+    }
+    .shot-side .shot-row.sel { background: #232e3c; }
+    .shot-chat {
+      flex: 1;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .shot-bubble {
+      max-width: 78%;
+      padding: 5px 7px;
+      border-radius: 10px;
+      font-size: 8px;
+      line-height: 1.3;
+    }
+    .shot-bubble.in { background: #182533; align-self: flex-start; }
+    .shot-bubble.out { background: #2b5278; align-self: flex-end; }
+    .shot-voice {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 8px;
+      color: #6ab2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone" id="phone">
+    <div class="timer-wrap">
+      <span class="timer" id="timer">0:00</span>
+      <span class="timer-slide" id="timerSlide">1/12 · −0:00</span>
+    </div>
+    <div class="credits">создатель: <strong>lyutik</strong> · <a href="mailto:spyman_08@mail.ru">spyman_08@mail.ru</a></div>
+
+    <section class="slide active" data-sec="4">
+      <div class="badge">Telegram Archive</div>
+      <div class="icon">💬</div>
+      <h1>Сохрани переписку <span>Telegram</span> навсегда</h1>
+      <p>Фото, видео, голосовые и файлы — в архив на компьютере</p>
+    </section>
+
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Проблема</div>
+      <div class="icon">⚠️</div>
+      <h1>Чат удалили или потеряли доступ?</h1>
+      <p>Переписка исчезает. Скриншоты — не решение.</p>
+    </section>
+
+
+    <section class="slide has-shot" data-sec="5">
+      <div class="badge">Программа</div>
+      <h1><span>Telegram Archive</span></h1>
+      <p>Вкладка «Синхронизация» — выбор чатов и сохранение</p>
+      <div class="shot">
+        <div class="shot-titlebar">
+          <div class="shot-dots"><i></i><i></i><i></i></div>
+          Telegram Archive — сохранение чатов
+        </div>
+        <div class="shot-tabs">
+          <span>Подключение</span><span>Настройка</span><span>Просмотр</span><span class="on">Синхронизация</span>
+        </div>
+        <div class="shot-body">
+          <div class="shot-row sel"><span class="shot-av"></span><span><span class="shot-name">Семья</span><br><span class="shot-sub">группа · 12 400 сообщ.</span></span></div>
+          <div class="shot-row"><span class="shot-av g"></span><span><span class="shot-name">Работа</span><br><span class="shot-sub">канал · 3 200 сообщ.</span></span></div>
+          <div class="shot-btns"><b class="primary">Сохранить в архив</b><b>Проверить новые</b></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Медиа</div>
+      <div class="icon">🖼️</div>
+      <h1>Фото и <span>видео</span></h1>
+      <p>Сохраняются в папку архива — можно смотреть офлайн</p>
+    </section>
+
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Медиа</div>
+      <div class="icon">🎤</div>
+      <h1><span>Голосовые</span> сообщения</h1>
+      <p>Скачиваются как файлы — слушай в просмотрщике</p>
+    </section>
+
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Медиа</div>
+      <div class="icon">📎</div>
+      <h1>Стикеры, GIF, <span>документы</span></h1>
+      <p>PDF, архивы, файлы из групп — всё в одном месте</p>
+    </section>
+
+
+    <section class="slide has-shot" data-sec="5">
+      <div class="badge">Просмотр</div>
+      <h1>Как в <span>Telegram</span></h1>
+      <p>Встроенный просмотрщик архива</p>
+      <div class="shot">
+        <div class="shot-viewer">
+          <div class="shot-side">
+            <div class="shot-row sel"><span class="shot-av"></span><span class="shot-name">Семья</span></div>
+            <div class="shot-row"><span class="shot-av g"></span><span class="shot-name">Работа</span></div>
+          </div>
+          <div class="shot-chat">
+            <div class="shot-bubble in">Привет! Сохранили фото?</div>
+            <div class="shot-bubble out">Да, всё в архиве ✓</div>
+            <div class="shot-bubble in"><span class="shot-voice">▶ 0:14 голосовое</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Группы</div>
+      <div class="icon">📂</div>
+      <h1>Форумы и <span>подгруппы</span></h1>
+      <p>Каждую тему можно сохранить отдельно — удобно для больших групп</p>
+    </section>
+
+    <section class="slide" data-sec="3.5">
+      <div class="badge">Синхронизация</div>
+      <div class="icon">🔄</div>
+      <h1>Догрузка <span>новых</span> сообщений</h1>
+      <p>Проверка и загрузка только того, чего ещё нет в архиве</p>
+    </section>
+
+
+    <section class="slide has-shot" data-sec="5">
+      <div class="badge">Отчёт</div>
+      <h1>Видно <span>ход копирования</span></h1>
+      <p>Файл, прогресс, скорость и ETA</p>
+      <div class="shot">
+        <div class="shot-titlebar">
+          <div class="shot-dots"><i></i><i></i><i></i></div>
+          Отчёт копирования и синхронизации
+        </div>
+        <div class="shot-body">
+          <div class="shot-report">
+            <span class="hl">═══ Копирование в архив ═══</span><br>
+            Семья · сообщения 8400/12400<br>
+            <span class="ok">▶ photo_2847.jpg</span><br>
+            Скорость: 1.2 МБ/с · ETA ~4 мин
+          </div>
+          <div class="shot-bar"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide has-shot" data-sec="5">
+      <div class="badge">Настройка</div>
+      <h1>Как <span>начать</span></h1>
+      <p>Вкладка «Настройка» — выбор чата и медиа</p>
+      <div class="shot">
+        <div class="shot-titlebar">
+          <div class="shot-dots"><i></i><i></i><i></i></div>
+          Telegram Archive — сохранение чатов
+        </div>
+        <div class="shot-tabs">
+          <span>Подключение</span><span class="on">Настройка</span><span>Просмотр</span><span>Синхронизация</span>
+        </div>
+        <div class="shot-body">
+          <div style="font-size:8px;color:#444;margin-bottom:4px">☑ фото · ☑ видео · ☑ голосовые · ☑ файлы</div>
+          <div class="shot-row sel"><span class="shot-av o"></span><span><span class="shot-name">Избранное</span><br><span class="shot-sub">личный чат</span></span></div>
+          <div class="shot-btns"><b class="primary">Сохранить в архив</b></div>
+        </div>
+      </div>
+    </section>
+    <section class="slide" data-sec="5">
+      <div class="badge">Бесплатно · Windows</div>
+      <div class="icon">🚀</div>
+      <h1>Сохрани важное <span>сейчас</span></h1>
+      <p>Telegram Archive — твоя переписка под контролем</p>
+      <p style="margin-top:20px;font-size:14px;color:#6ab2f2">#telegram #архив #лайфхак</p>
+      <div class="author-block">
+        <div class="name">lyutik</div>
+        <div class="mail">spyman_08@mail.ru</div>
+      </div>
+    </section>
+
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="hint" id="hint">Пробел — далее · R — пауза · F11 — полный экран</div>
+  </div>
+
+  <script>
+    const phone = document.getElementById("phone");
+    const slides = [...document.querySelectorAll(".slide")];
+    const bar = document.getElementById("progressBar");
+    const timerEl = document.getElementById("timer");
+    const timerSlideEl = document.getElementById("timerSlide");
+    const hintEl = document.getElementById("hint");
+    let idx = 0;
+    let playing = true;
+    let finished = false;
+    let t0 = performance.now();
+    let slideStart = t0;
+    let raf;
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function dur() {
+      return parseFloat(slides[idx].dataset.sec || "4") * 1000;
+    }
+
+    function updateTimerUi(elapsed) {
+      const d = dur();
+      const totalSec = (performance.now() - t0) / 1000;
+      timerEl.textContent = fmt(totalSec);
+      const left = Math.max(0, Math.ceil((d - elapsed) / 1000));
+      timerSlideEl.textContent =
+        idx + 1 + "/" + slides.length + " · −" + fmt(left);
+    }
+
+    function finish() {
+      finished = true;
+      playing = false;
+      phone.classList.add("finished");
+      hintEl.textContent = "Конец · Пробел — с начала";
+      bar.style.width = "100%";
+    }
+
+    function show(i) {
+      if (i < 0) {
+        idx = 0;
+      } else if (i >= slides.length) {
+        idx = slides.length - 1;
+        if (!finished) finish();
+        return;
+      } else {
+        idx = i;
+        finished = false;
+        phone.classList.remove("finished");
+      }
+      slides.forEach((s, j) => s.classList.toggle("active", j === idx));
+      slideStart = performance.now();
+      updateTimerUi(0);
+    }
+
+    function tick(now) {
+      const elapsed = now - slideStart;
+      const d = dur();
+      const pct = Math.min(100, (elapsed / d) * 100);
+      bar.style.width = pct + "%";
+      updateTimerUi(elapsed);
+      if (playing && !finished && elapsed >= d) {
+        if (idx < slides.length - 1) {
+          show(idx + 1);
+        } else {
+          finish();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function next() {
+      if (finished) {
+        playing = true;
+        finished = false;
+        phone.classList.remove("finished");
+        show(0);
+        t0 = performance.now();
+        return;
+      }
+      if (idx < slides.length - 1) show(idx + 1);
+      else finish();
+    }
+
+    function prev() {
+      if (idx > 0) show(idx - 1);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") {
+        e.preventDefault();
+        next();
+      }
+      if (e.code === "ArrowRight") next();
+      if (e.code === "ArrowLeft") prev();
+      if (e.key === "r" || e.key === "R") {
+        if (!finished) playing = !playing;
+      }
+    });
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

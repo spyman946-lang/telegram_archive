@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Telegram Archive</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="sidebar-header-row">
+          <h1>Архивы</h1>
+          <button type="button" class="btn-sync-all" id="btnSyncAll" title="Проверить все чаты на новые сообщения">
+            Проверить все
+          </button>
+        </div>
+      </header>
+      <div class="archive-list" id="archiveList"></div>
+    </aside>
+    <main class="chat-pane" id="chatPane">
+      <header class="chat-header" id="chatHeader">
+        <button type="button" class="btn-back" id="btnBack" hidden aria-label="Назад">←</button>
+        <div class="chat-header-info">
+          <img class="chat-avatar" id="chatAvatar" alt="" hidden />
+          <div>
+            <div class="chat-title" id="chatTitle">Выберите чат</div>
+            <div class="chat-subtitle" id="chatSubtitle"></div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="btn-header-sync" id="btnSyncCheck" title="Проверить новые сообщения" hidden>
+            Проверить
+          </button>
+          <button type="button" class="btn-header-sync primary" id="btnSyncRun" title="Загрузить новые из Telegram" hidden>
+            Загрузить
+          </button>
+        </div>
+      </header>
+      <div class="sync-banner" id="syncBanner" hidden>
+        <span class="sync-banner-text" id="syncBannerText"></span>
+        <button type="button" class="sync-banner-cancel" id="btnSyncCancel" hidden>Остановить</button>
+      </div>
+      <div class="chat-body">
+      <div class="messages-wrap" id="messagesWrap" hidden>
+        <div class="messages-scroll" id="messagesScroll">
+          <div class="load-older" id="loadOlder" hidden>Загрузка…</div>
+          <div class="messages-column">
+            <div class="messages" id="messages"></div>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state" id="emptyState"></div>
+      </div>
+    </main>
+  </div>
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" alt="" />
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
